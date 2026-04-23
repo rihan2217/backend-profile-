@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Show Users</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-800 text-gray-300 min-h-screen flex flex-col items-center p-6">
+  <h1 class="p-4 bg-green-500 text-white text-3xl font-bold rounded-md mb-6">
+    Show Users
+  </h1>
+<button class="px-3 py-1 bg-red-500 rounded-md hover:bg-red-600 transition">
+          <a href="/">back to form</a>
+        </button>
+  <div class="grid m-2 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 w-full max-w-6xl">
+    <!-- User Card -->
+
+    <% if(read) {read.forEach((data)=>{ %>
+    <div class="bg-gray-700 p-4 rounded-xl shadow-lg flex flex-col items-center hover:bg-gray-600 transition">
+      <img src="<%=data.image%>" class="w-48 h-48 object-cover rounded-full mb-4 " />
+      <h1 class="text-xl font-semibold mb-1"><%=data.username%></h1>
+      <h2 class="text-gray-300 mb-4"><%= data.email%></h2>
+      <div class="flex gap-4">
+        <button class="px-3 py-1 bg-blue-500 rounded-md hover:bg-blue-600 transition">
+          <a href="/edit/<%=data._id%>">Update Profile</a>
+        </button>
+        <button class="px-3 py-1 bg-red-500 rounded-md hover:bg-red-600 transition">
+          <a href="/delete/<%=data._id%>">delete Profile</a>
+        </button>
+      </div>
+    </div>
+    <%})}else{%>
+        <p class="text-2xl text-white">no user data exist</p>
+    <%}%>
+  </div>
+</body>
+</html>
